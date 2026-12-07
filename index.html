@@ -1,6 +1,11 @@
-<meta name="theme-color" content="#045b43">
-<title>SICIBINAGA Kelas 7 — SMPN 3 Bangil</title>
-<style>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="theme-color" content="#045b43">
+  <title>SICIBINAGA Kelas 7 — SMPN 3 Bangil</title>
+  <style>
     :root {
       --bg-deep: #022c22;
       --bg-mid: #045b43;
@@ -10,35 +15,33 @@
       --btn-bg: #059669;
     }
     * { box-sizing: border-box; }
-html, body {
-margin: 0;
-padding: 0;
-width: 100%;
-height: 100%;
-height: 100dvh;
-overflow: hidden;
-      background: #045b43;
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
       background: var(--bg-mid);
-overscroll-behavior: auto;
-      font-family: system-ui, -apple-system, sans-serif;
+      overscroll-behavior: auto;
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-}
-#sicibinaga-frame {
-width: 100%;
-@@ -24,13 +33,196 @@
-display: block;
-touch-action: auto;
--webkit-overflow-scrolling: touch;
-      transition: filter 0.08s linear;
+    }
+    #sicibinaga-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      touch-action: auto;
+      -webkit-overflow-scrolling: touch;
       opacity: 0;
       transition: opacity 0.45s ease, filter 0.08s linear;
-}
+    }
     #sicibinaga-frame.v101-ready { opacity: 1; }
-#sicibinaga-frame.v101-blurred {
-filter: blur(28px) brightness(0.12);
-pointer-events: none;
-visibility: hidden;
-}
+    #sicibinaga-frame.v101-blurred {
+      filter: blur(28px) brightness(0.12);
+      pointer-events: none;
+      visibility: hidden;
+    }
 
     /* === V101 ANIMATED LOADING SCREEN === */
     #v101-loader {
@@ -220,22 +223,40 @@ visibility: hidden;
     }
 
     /* === V101 TOP-LEVEL SECURITY SHIELD === */
-#v101-top-shield {
-position: fixed;
-inset: 0;
-@@ -56,7 +248,7 @@
-}
-.v101-top-btn {
-margin-top: 18px;
-      background: #059669;
+    #v101-top-shield {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      background: rgba(15, 23, 42, 0.98);
+      color: #f8fafc;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    #v101-top-shield.active { display: flex; }
+    .v101-top-badge {
+      background: #dc2626;
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .v101-top-btn {
+      margin-top: 18px;
       background: var(--btn-bg);
-color: #ffffff;
-border: none;
-border-radius: 12px;
-@@ -65,9 +257,73 @@
-font-weight: 700;
-cursor: pointer;
-}
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     @keyframes v101Spin { to { transform: rotate(360deg); } }
     @keyframes v101Pulse {
@@ -263,7 +284,7 @@ cursor: pointer;
       0%, 100% { opacity: 1; }
       50% { opacity: 0.35; }
     }
-</style>
+  </style>
 </head>
 <body>
   <!-- ANIMATED LOADING SCREEN KELAS 7 -->
@@ -303,29 +324,33 @@ cursor: pointer;
   </div>
 
   <!-- TOP-LEVEL SECURITY SHIELD -->
-<div id="v101-top-shield">
-<div class="v101-top-badge">KEAMANAN CBT V101 AKTIF — KELAS 7</div>
-<h2 style="margin:0; font-size:20px;">Terdeteksi Aplikasi / Jendela Pihak Ketiga</h2>
-@@ -80,20 +336,60 @@ <h2 style="margin:0; font-size:20px;">Terdeteksi Aplikasi / Jendela Pihak Ketiga
-<!-- GANTI URL DI BAWAH DENGAN URL DEPLOYMENT WEB APP GAS KELAS 7 (/exec) -->
-<iframe
-id="sicibinaga-frame"
-    src="https://script.google.com/macros/s/AKfycbyBBARn6fBHGnfNvBrCZc3Xq3HcRZdF2WbmlgsuvY4M8_iahqLEle9GvmS2PwJc6Y_R3g/exec"
-scrolling="yes"
-allow="fullscreen; microphone; camera; clipboard-read; clipboard-write"
-allowfullscreen>
-</iframe>
+  <div id="v101-top-shield">
+    <div class="v101-top-badge">KEAMANAN CBT V101 AKTIF — KELAS 7</div>
+    <h2 style="margin:0; font-size:20px;">Terdeteksi Aplikasi / Jendela Pihak Ketiga</h2>
+    <p id="v101-top-reason" style="margin:10px 0 0; max-width:420px; color:#cbd5e1; font-size:14px; line-height:1.5;">
+      Tutup Floating Window, Chrome pop-up, atau Smart Sidebar untuk melanjutkan pengerjaan soal.
+    </p>
+    <button type="button" id="v101-top-resume" class="v101-top-btn">Kembali ke Ujian (Layar Penuh)</button>
+  </div>
 
-<script>
-    // V101 Top-Level Vercel Android Back Guard + Anti-Floating-Window Shield (0 Touch/Touchpad Blocking!)
-(function() {
-const frame = document.getElementById('sicibinaga-frame');
+  <!-- GANTI URL DI BAWAH DENGAN URL DEPLOYMENT WEB APP GAS KELAS 7 (/exec) -->
+  <iframe
+    id="sicibinaga-frame"
+    src="https://script.google.com/macros/s/AKfycbyBBARn6fBHGnfNvBrCZc3Xq3HcRZdF2WbmlgsuvY4M8_iahqLEle9GvmS2PwJc6Y_R3g/exec"
+    scrolling="yes"
+    allow="fullscreen; microphone; camera; clipboard-read; clipboard-write"
+    allowfullscreen>
+  </iframe>
+
+  <script>
+    (function() {
+      const frame = document.getElementById('sicibinaga-frame');
       const loader = document.getElementById('v101-loader');
       const bar = document.getElementById('v101-progress-bar');
       const statusEl = document.getElementById('v101-loader-status');
-const shield = document.getElementById('v101-top-shield');
-const reasonEl = document.getElementById('v101-top-reason');
-const resumeBtn = document.getElementById('v101-top-resume');
+      const shield = document.getElementById('v101-top-shield');
+      const reasonEl = document.getElementById('v101-top-reason');
+      const resumeBtn = document.getElementById('v101-top-resume');
 
       // --- 1. ANIMASI LOADING SCREEN & AUTO-DISMISS ---
       const steps = [
@@ -365,53 +390,132 @@ const resumeBtn = document.getElementById('v101-top-resume');
       setTimeout(finishLoader, 9000);
 
       // --- 2. V101 TOP-LEVEL SECURITY GUARD + V100 ANDROID BACK GUARD ---
-let appState = { loggedIn: false, isExamActive: false };
-let seq = 1;
-let blurStreak = 0;
-@@ -149,24 +445,20 @@ <h2 style="margin:0; font-size:20px;">Terdeteksi Aplikasi / Jendela Pihak Ketiga
-window.addEventListener('message', function(ev) {
-if (!ev || !ev.data) return;
-if (ev.data.type === 'SICIBINAGA_V99_NAV_STATE') {
-          finishLoader();
-const wasLoggedIn = appState.loggedIn;
-const wasExam = appState.isExamActive;
-appState = ev.data;
-          if (appState.loggedIn && !wasLoggedIn) {
-            pushTopCushion(true);
+      let appState = { loggedIn: false, isExamActive: false };
+      let seq = 1;
+      let blurStreak = 0;
+      let shieldLocked = false;
+      let examBaseW = 0;
+      let examBaseH = 0;
+
+      function isIOS() {
+        const ua = navigator.userAgent || '';
+        return /iPhone|iPod|iPad/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      }
+
+      function pushTopCushion(fresh) {
+        try {
+          if (fresh) {
+            history.replaceState({ siciTop: true, seq: ++seq }, '');
+            history.pushState({ siciTop: true, seq: ++seq }, '');
+          } else {
+            history.pushState({ siciTop: true, seq: ++seq }, '');
           }
+        } catch (e) {}
+      }
+
+      function postToFrame(payload) {
+        try {
+          if (frame && frame.contentWindow) {
+            frame.contentWindow.postMessage(payload, '*');
+          }
+        } catch (e) {}
+      }
+
+      function engageTopShield(reason, logViolation) {
+        if (!appState.isExamActive) return;
+        shieldLocked = true;
+        frame.classList.add('v101-blurred');
+        shield.classList.add('active');
+        if (reasonEl && reason) reasonEl.textContent = reason;
+        postToFrame({
+          type: 'SICIBINAGA_V101_SECURITY_EVENT',
+          action: logViolation ? 'VIOLATION' : 'HIDE_ONLY',
+          reason: reason
+        });
+      }
+
+      function releaseTopShield() {
+        shieldLocked = false;
+        blurStreak = 0;
+        frame.classList.remove('v101-blurred');
+        shield.classList.remove('active');
+        postToFrame({ type: 'SICIBINAGA_V101_SECURITY_EVENT', action: 'RESTORE' });
+      }
+
+      window.addEventListener('message', function(ev) {
+        if (!ev || !ev.data) return;
+        if (ev.data.type === 'SICIBINAGA_V99_NAV_STATE') {
+          finishLoader();
+          const wasLoggedIn = appState.loggedIn;
+          const wasExam = appState.isExamActive;
+          appState = ev.data;
           if (appState.loggedIn && !wasLoggedIn) pushTopCushion(true);
-if (appState.isExamActive && !wasExam) {
-examBaseW = window.innerWidth || 0;
-examBaseH = window.innerHeight || 0;
-blurStreak = 0;
-}
-          if (!appState.isExamActive && shieldLocked) {
-            releaseTopShield();
+          if (appState.isExamActive && !wasExam) {
+            examBaseW = window.innerWidth || 0;
+            examBaseH = window.innerHeight || 0;
+            blurStreak = 0;
           }
           if (!appState.isExamActive && shieldLocked) releaseTopShield();
-}
-});
-
-      // Deteksi Floating Window / Pop-up View setiap 300ms pada lapisan top-level
-setInterval(function() {
-if (!appState.isExamActive || isIOS()) return;
-if (document.hidden) {
-@@ -185,7 +477,6 @@ <h2 style="margin:0; font-size:20px;">Terdeteksi Aplikasi / Jendela Pihak Ketiga
-}
-}, 300);
-
-      // Deteksi Split-Screen / resize jendela paksa
-window.addEventListener('resize', function() {
-if (!appState.isExamActive || !examBaseW || !examBaseH) return;
-const wLoss = 1 - (window.innerWidth / examBaseW);
-@@ -208,9 +499,7 @@ <h2 style="margin:0; font-size:20px;">Terdeteksi Aplikasi / Jendela Pihak Ketiga
-}
-} catch (e) {}
-try { window.focus(); } catch (e) {}
-        if (document.hasFocus() && !document.hidden) {
-          releaseTopShield();
         }
-        if (document.hasFocus() && !document.hidden) releaseTopShield();
-});
+      });
 
-window.addEventListener('popstate', function() {
+      setInterval(function() {
+        if (!appState.isExamActive || isIOS()) return;
+        if (document.hidden) {
+          engageTopShield('Aplikasi ujian disembunyikan atau berpindah tab.', true);
+          return;
+        }
+        if (!document.hasFocus()) {
+          blurStreak += 1;
+          if (blurStreak === 1) {
+            engageTopShield('Fokus berpindah keluar layar ujian. Tutup jendela mengambang.', false);
+          } else if (blurStreak === 2) {
+            engageTopShield('Terdeteksi Floating Window / aplikasi pihak ketiga.', true);
+          }
+        } else {
+          blurStreak = 0;
+        }
+      }, 300);
+
+      window.addEventListener('resize', function() {
+        if (!appState.isExamActive || !examBaseW || !examBaseH) return;
+        const wLoss = 1 - (window.innerWidth / examBaseW);
+        const hLoss = 1 - (window.innerHeight / examBaseH);
+        if (wLoss > 0.24 || hLoss > 0.24) {
+          engageTopShield('Mode Split-Screen atau jendela diperkecil terdeteksi.', true);
+        }
+      });
+
+      document.addEventListener('visibilitychange', function() {
+        if (appState.isExamActive && document.hidden) {
+          engageTopShield('Berpindah tab atau meminimalkan browser saat ujian.', true);
+        }
+      });
+
+      resumeBtn.addEventListener('click', async function() {
+        try {
+          if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+            await document.documentElement.requestFullscreen();
+          }
+        } catch (e) {}
+        try { window.focus(); } catch (e) {}
+        if (document.hasFocus() && !document.hidden) releaseTopShield();
+      });
+
+      window.addEventListener('popstate', function() {
+        if (!appState.loggedIn) return;
+        pushTopCushion(false);
+        postToFrame({ type: 'SICIBINAGA_V99_ANDROID_BACK' });
+      });
+
+      window.addEventListener('beforeunload', function(e) {
+        if (appState.loggedIn) {
+          e.preventDefault();
+          e.returnValue = 'Sesi SICIBINAGA Kelas 7 masih aktif.';
+          return e.returnValue;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
